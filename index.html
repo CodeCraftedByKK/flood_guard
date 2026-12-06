@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FloodGuard — IoT Flood Detection &amp; Early Warning</title>
+  <meta name="description" content="FloodGuard: IoT-Based Flood Detection, Real-Time Monitoring, and Early Warning System — GLA University, Mathura.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">💧</span> FloodGuard</div>
+    <div class="slide-title" id="slideTitle" aria-live="polite">Overview</div>
+    <div class="topbar-right">
+      <div class="counter" aria-label="Current page"><span id="curNum">01</span> / <span id="totNum">10</span></div>
+      <button id="fsBtn" class="icon-btn" type="button" aria-label="Toggle fullscreen" title="Fullscreen (F)">⛶</button>
+    </div>
+  </header>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="portal-ring" id="portalRing" aria-hidden="true"></div>
+
+  <!-- ============ DECK ============ -->
+  <main class="deck" id="deck">
+
+    <!-- ========== PAGE 1 — PORTAL HERO & OVERVIEW ========== -->
+    <section class="slide hero" id="s1" data-title="Overview" aria-label="Page 1 of 10: Portal hero and overview">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="rain"></div>
+        <div class="hero-wave w1"></div>
+        <div class="hero-wave w2"></div>
+      </div>
+      <div class="slide-inner">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow reveal">GLA University, Mathura, U.P. &nbsp;·&nbsp; Dept. of Computer Engg. &amp; Application (CSED) &nbsp;·&nbsp; December 2026</p>
+            <h1 class="reveal">FloodGuard</h1>
+            <p class="hero-sub reveal">IoT-Based Flood Detection, Real-Time Monitoring, and Early Warning System</p>
+            <p class="tagline reveal">Because waterlogging should raise an alarm before it raises a crisis.</p>
+            <div class="cta reveal">
+              <button class="btn primary" type="button" data-goto="2">Start the story →</button>
+              <button class="btn ghost" type="button" data-goto="8">Jump to live demo</button>
+            </div>
+            <p class="supervisor reveal">Under the supervision of <strong>Mr. Pawan Kumar Sharma</strong>, Senior Trainer</p>
+          </div>
+
+          <aside class="card overview-card reveal" aria-label="Urban drainage and waterlogging overview">
+            <div class="mini-tank" aria-hidden="true"><div class="mini-water"></div></div>
+            <div>
+              <h2 class="card-title">Urban drainage &amp; waterlogging</h2>
+              <ul class="checks">
+                <li>Heavy rain and clogged drains can fill streets and underpasses within minutes.</li>
+                <li>Most local drains are checked by people, only now and then.</li>
+                <li>FloodGuard senses water level continuously, warns on-site instantly and reports to a web dashboard.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 2 — PROBLEM STATEMENT & COMPARISON ========== -->
+    <section class="slide" id="s2" data-title="Problem Statement" aria-label="Page 2 of 10: Problem statement and comparison">
+      <div class="slide-inner">
+        <div class="container">
+          <header class="slide-head">
+            <p class="eyebrow reveal">Page 2 · The Problem</p>
+            <h2 class="reveal">Waterlogging is noticed too late — and too far away</h2>
+            <p class="lead reveal">Local drains and low-lying roads are watched by people on a schedule. Water does not keep to that schedule.</p>
+          </header>
+
+          <div class="photo-grid reveal">
+            <!-- Swap these paths with your own photos inside an /images folder -->
+            <figure class="photo">
+              <img src="images/waterlogged-street.jpg" alt="Waterlogged street after heavy rain" loading="lazy" onerror="this.parentElement.classList.add('missing')">
+              <div class="ph"><span class="ph-ico">🖼️</span><strong>Photo placeholder</strong><code>images/waterlogged-street.jpg</code></div>
+              <figcaption>Street waterlogging after heavy rain — traffic and pedestrians affected.</figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="images/blocked-drain.jpg" alt="Drain blocked with debris and standing water" loading="lazy" onerror="this.parentElement.classList.add('missing')">
+              <div class="ph"><span class="ph-ico">🖼️</span><strong>Photo placeholder</strong><code>images/blocked-drain.jpg</code></div>
+              <figcaption>Blocked drain: debris slows runoff and water backs up.</figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="images/manual-check.jpg" alt="Person manually inspecting a drain" loading="lazy" onerror="this.parentElement.classList.add('missing')">
+              <div class="ph"><span class="ph-ico">🖼️</span><strong>Photo placeholder</strong><code>images/manual-check.jpg</code></div>
+              <figcaption>Manual inspection — only as frequent as someone can be there.</figcaption>
+            </figure>
+          </div>
+
+          <div class="grid-3 pain reveal">
+            <article class="card"><h3>⏱️ Delays from periodic checks</h3><p>Water can rise between two inspections, so the first sign of trouble is often the flood itself.</p></article>
+            <article class="card"><h3>📡 No remote visibility</h3><p>People off-site cannot see current levels, so decisions rely on phone calls and guesswork.</p></article>
+            <article class="card"><h3>🔕 Isolated alarms</h3><p>A standalone alarm warns only those nearby and leaves no record of what happened.</p></article>
+          </div>
+
+          <h3 class="section-title reveal">How the options compare</h3>
+          <div class="table-wrap no-wheel-nav reveal">
+            <table class="compare">
+              <thead>
+                <tr><th scope="col">Capability</th><th scope="col">Manual Observation</th><th scope="col">Standalone Local Alarm</th><th scope="col" class="hl">FloodGuard</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Water-level sensing</th><td class="part">Visual judgement</td><td class="part">Float switch / single sensor</td><td class="hl yes">Ultrasonic distance → level %</td></tr>
+                <tr><th scope="row">Detection timing</th><td class="no">Periodic visits, gaps between checks</td><td class="yes">Continuous</td><td class="hl yes">Continuous, multi-sample filtered</td></tr>
+                <tr><th scope="row">On-site warning</th><td class="no">Only if someone is present</td><td class="yes">Buzzer / light</td><td class="hl yes">G/A/R LEDs + buzzer, four tiers</td></tr>
+                <tr><th scope="row">Remote visibility</th><td class="no">None</td><td class="no">None</td><td class="hl yes">Live Wi-Fi telemetry dashboard</td></tr>
+                <tr><th scope="row">History &amp; trends</th><td class="part">Paper notes at best</td><td class="no">None</td><td class="hl yes">Logged readings + trend chart</td></tr>
+                <tr><th scope="row">False-trigger handling</th><td class="part">Human judgement</td><td class="part">Often a single threshold</td><td class="hl yes">Median filter, hysteresis, cooldown</td></tr>
+                <tr><th scope="row">If Wi-Fi fails</th><td class="yes">Unaffected</td><td class="yes">Unaffected</td><td class="hl yes">Local alarm keeps working</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 3 — SYSTEM ARCHITECTURE & PIPELINE ========== -->
+    <section class="slide" id="s3" data-title="System Architecture" aria-label="Page 3 of 10: System architecture and pipeline">
+      <div class="slide-inner">
+        <div class="container">
+          <header class="slide-head">
+            <p class="eyebrow reveal">Page 3 · Architecture</p>
+            <h2 class="reveal">From echo to early warning</h2>
+            <p class="lead reveal">A five-stage pipeline. Local alerts do not depend on the network. Select a stage, then scroll for the stacked details.</p>
+          </header>
+
+          <div class="flow reveal" role="list">
+            <button class="flow-node active" type="button" role="listitem" aria-pressed="true" data-title="1 · Ultrasonic Sensing" data-detail="An HC-SR04 (or a waterproof variant) is mounted above the water. A 10 µs trigger pulse is sent, the echo time is measured and converted to distance.">
+              <span class="fn-ico">📡</span><span class="fn-name">Ultrasonic Sensing</span><span class="fn-sub">HC-SR04</span></button>
+            <span class="flow-link" aria-hidden="true"></span>
+            <button class="flow-node" type="button" role="listitem" aria-pressed="false" data-title="2 · Microcontroller" data-detail="Arduino or ESP32 takes bursts of samples, filters them, computes water level % and classifies one of four tiers with hysteresis.">
+              <span class="fn-ico">🧠</span><span class="fn-name">Microcontroller</span><span class="fn-sub">Arduino / ESP32</span></button>
+            <span class="flow-link" aria-hidden="true"></span>
+            <button class="flow-node" type="button" role="listitem" aria-pressed="false" data-title="3 · Local LEDs &amp; Buzzer" data-detail="Green, Amber and Red LEDs plus a buzzer give an immediate on-site warning. This path runs on the board alone, so it still works when Wi-Fi or the internet is down.">
+              <span class="fn-ico">🚨</span><span class="fn-name">Local LEDs &amp; Buzzer</span><span class="fn-sub">Instant on-site alert</span></button>
+            <span class="flow-link" aria-hidden="true"></span>
+            <button class="flow-node" type="button" role="listitem" aria-pressed="false" data-title="4 · Wi-Fi Telemetry" data-detail="The ESP32 sends level, tier and timestamp over Wi-Fi, with retries. Alert messages are rate-limited by a cooldown timer so they do not spam.">
+              <span class="fn-ico">📶</span><span class="fn-name">Wi-Fi Telemetry</span><span class="fn-sub">JSON over HTTP</span></button>
+            <span class="flow-link" aria-hidden="true"></span>
+            <button class="flow-node" type="button" role="listitem" aria-pressed="false" data-title="5 · Backend &amp; Web Dashboard" data-detail="A backend (Firebase, FastAPI or Flask) stores readings. The web dashboard shows the live level, a trend chart and alert state for remote viewers.">
+              <span class="fn-ico">🖥️</span><span class="fn-name">Backend &amp; Dashboard</span><span class="fn-sub">Store · Chart · Alert</span></button>
+          </div>
+          <div class="card flow-detail reveal" aria-live="polite">
+            <h3 id="flowDetailTitle">1 · Ultrasonic Sensing</h3>
+            <p id="flowDetailText">An HC-SR04 (or a waterproof variant) is mounted above the water. A 10 µs trigger pulse is sent, the echo time is measured and converted to distance.</p>
+          </div>
+
+          <h3 class="section-title reveal">Pipeline stages <span class="hint">↓ scroll — cards stack</span></h3>
+          <div class="stack" aria-label="Pipeline stages">
+            <article class="stack-card" style="--i:0;--c:#22d3ee"><span class="stage-no">01</span><div><h3>Ultrasonic Sensing</h3><p>Trigger pulse out, echo back. Distance = echo time × speed of sound ÷ 2. Mounted facing down at a fixed height above the maximum water line.</p><div class="chips"><span>Input: echo time</span><span>Output: distance (cm)</span></div></div></article>
+            <article class="stack-card" style="--i:1;--c:#3b82f6"><span class="stage-no">02</span><div><h3>Microcontroller Processing</h3><p>Multi-sample burst, median filter, outlier rejection, level % conversion and tier classification with hysteresis.</p><div class="chips"><span>Input: distance bursts</span><span>Output: level %, tier</span></div></div></article>
+            <article class="stack-card" style="--i:2;--c:#a78bfa"><span class="stage-no">03</span><div><h3>Local LEDs &amp; Buzzer</h3><p>Green / Amber / Red indication with silent, intermittent or continuous buzzer. Independent of the network.</p><div class="chips"><span>Input: tier</span><span>Output: light + sound</span></div></div></article>
+            <article class="stack-card" style="--i:3;--c:#2dd4bf"><span class="stage-no">04</span><div><h3>Wi-Fi Telemetry</h3><p>Level, tier and timestamp posted at intervals. Failed posts are retried; alert notifications respect a cooldown.</p><div class="chips"><span>Input: level, tier</span><span>Output: JSON payload</span></div></div></article>
+            <article class="stack-card" style="--i:4;--c:#f472b6"><span class="stage-no">05</span><div><h3>Backend &amp; Web Dashboard</h3><p>Readings stored (Firebase / FastAPI / Flask). The HTML/CSS/JS + Chart.js dashboard shows live level, trend and alert state.</p><div class="chips"><span>Input: payloads</span><span>Output: live dashboard</span></div></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 4 — MEASUREMENT MATH & RIPPLE FILTERING ==========
+    <section class="slide" id="s4" data-title="Measurement &amp; Filtering" aria-label="Page 4 of 10: Measurement math and ripple filtering">
+      <div class="slide-inner">
+        <div class="container">
+          <header class="slide-head">
+            <p class="eyebrow reveal">Page 4 · Measurement Math</p>
+            <h2 class="reveal">Turning distance into a trustworthy water level</h2>
+          </header>
+
+          <div class="grid-2">
+            <article class="card reveal">
+              <h3>Level from distance</h3>
+              <p class="formula">Water Level = Reference Distance − Measured Distance</p>
+              <p class="formula small">Level % = (Water Level ÷ Reference Distance) × 100</p>
+              <p class="muted">The reference distance is measured from the sensor face to the empty bottom (or normal water line) during calibration.</p>
+
+              <div class="calc">
+                <label>Reference distance <output id="calcRefOut">30 cm</output>
+                  <input type="range" id="calcRef" min="10" max="200" step="1" value="30"></label>
+                <label>Measured distance <output id="calcMeasOut">12 cm</output>
+                  <input type="range" id="calcMeas" min="2" max="30" step="0.5" value="12"></label>
+                <div class="calc-result" id="calcResult" data-tier="1">
+                  <div><span class="k">Water level</span><span class="v" id="calcLevel">18 cm</span></div>
+                  <div><span class="k">Percentage</span><span class="v" id="calcPct">60%</span></div>
+                  <div><span class="k">Tier</span><span class="v" id="calcTier">High</span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <h3>Ripple &amp; splash filtering</h3>
+              <ol class="steps">
+                <li>Take a burst of <b>7</b> pings per reading.</li>
+                <li>Discard invalid values (timeouts, outside 2–400 cm).</li>
+                <li>Sort and take the <b>median</b>.</li>
+                <li>Reject samples more than <b>3 cm</b> from the median.</li>
+                <li>Average the kept samples → distance → level %.</li>
+              </ol>
+              <div class="row">
+                <button class="btn primary sm" type="button" id="burstClean">Clean burst</button>
+                <button class="btn ghost sm" type="button" id="burstSplash">Splash burst</button>
+              </div>
+              <div id="burstOut" class="burst-out" aria-live="polite">
+                <p class="muted">Run a burst to compare a naive average with the filtered result.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- ========== PAGE 5 — HARDWARE & SOFTWARE STACK ========== -->
+    <section class="slide" id="s5" data-title="Hardware &amp; Software" aria-label="Page 5 of 10: Hardware and software stack">
+      <div class="slide-inner">
+        <div class="container">
+          <header class="slide-head">
+            <p class="eyebrow reveal">Page 5 · Stack</p>
+            <h2 class="reveal">Low-cost, low-voltage building blocks</h2>
+          </header>
+
+          <h3 class="section-title reveal">Hardware</h3>
+          <div class="grid-3">
+            <article class="card reveal"><span class="big-ico">🧠</span><h3>Microcontroller</h3><p>Arduino Uno/Nano for the USB bench prototype; ESP32 for built-in Wi-Fi telemetry.</p></article>
+            <article class="card reveal"><span class="big-ico">📡</span><h3>Ultrasonic level sensor</h3><p>HC-SR04 (about 2–400 cm) or a waterproof variant for wet locations. Check the variant's datasheet for its minimum range.</p></article>
+            <article class="card reveal"><span class="big-ico">🚦</span><h3>Green / Amber / Red LEDs</h3><p>Three status LEDs with series resistors (typically 220–330 Ω).</p></article>
+            <article class="card reveal"><span class="big-ico">🔔</span><h3>Buzzer</h3><p>Active buzzer: silent, intermittent or continuous depending on tier.</p></article>
+            <article class="card reveal"><span class="big-ico">🔋</span><h3>5 V low-voltage power</h3><p>USB or 5 V supply with a common ground. Keep electronics above and away from the water.</p></article>
+            <article class="card reveal">
+              <span class="big-ico">🔌</span><h3>Example pin map</h3>
+              <table class="mini-table"><tbody>
+                <tr><td>TRIG</td><td>D9</td></tr><tr><td>ECHO</td><td>D10</td></tr>
+                <tr><td>Green / Amber / Red</td><td>D4 / D5 / D6</td></tr><tr><td>Buzzer</td><td>D7</td></tr>
+              </tbody></table>
+              <p class="muted tiny">Adjust to match your own wiring.</p>
+            </article>
+          </div>
+
+          <h3 class="section-title reveal">Software</h3>
+          <div class="grid-4">
+            <article class="card reveal"><span class="big-ico">⚙️</span><h3>Firmware</h3><p>C/C++ (Arduino framework): sampling, median filter, hysteresis, serial/Wi-Fi output.</p></article>
+            <article class="card reveal"><span class="big-ico">🗄️</span><h3>Backend &amp; storage</h3><p>Firebase Realtime DB, or a FastAPI / Flask REST service with a database.</p></article>
+            <article class="card reveal"><span class="big-ico">📊</span><h3>Frontend</h3><p>HTML + CSS + JavaScript with Chart.js for live trend graphs.</p></article>
+            <article class="card reveal"><span class="big-ico">🔗</span><h3>USB bridge</h3><p>Web Serial API in the browser reads the Arduino directly (see Page 8).</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 6 — FOUR-TIER RISK CLASSIFICATION (STICKY STACK) ========== -->
+    <section class="slide" id="s6" data-title="Risk Classification" aria-label="Page 6 of 10: Four-tier risk classification">
+      <div class="slide-inner">
+        <div class="container">
+          <header class="slide-head">
+            <p class="eyebrow reveal">Page 6 · Risk Tiers</p>
+            <h2 class="reveal">Four tiers, one clear response each</h2>
+            <p class="lead reveal">Scroll ↓ — each tier slides over the previous one. <button class="link-btn" type="button" data-goto="8">Try it live →</button></p>
+          </header>
+
+          <div class="stack tiers" aria-label="Four-tier flood risk classification">
+            <article class="stack-card tier-card" style="--i:0;--c:#22c55e">
+              <div class="tier-range"><small>Below</small><b>30%</b></div>
+              <div><h3>Normal</h3><p>Water is well below the risk zone. Routine monitoring continues.</p>
+                <div class="chips"><span class="chip-g">🟢 Green LED ON</span><span>🔕 Buzzer OFF</span></div></div>
+            </article>
+            <article class="stack-card tier-card" style="--i:1;--c:#f59e0b">
+              <div class="tier-range"><small>30% to below</small><b>60%</b></div>
+              <div><h3>Caution</h3><p>Level is rising. Watch the trend and keep the dashboard in view.</p>
+                <div class="chips"><span class="chip-a">🟠 Amber LED ON</span><span>🔕 Buzzer OFF</span></div></div>
+            </article>
+            <article class="stack-card tier-card" style="--i:2;--c:#fb923c">
+              <div class="tier-range"><small>60% to below</small><b>80%</b></div>
+              <div><h3>High</h3><p>A real flood risk. The local alarm becomes audible and responders should be prepared.</p>
+                <div class="chips"><span class="chip-a">🟠 Amber LED ON</span><span>🔔 Intermittent buzzer</span></div></div>
+            </article>
+            <article class="stack-card tier-card" style="--i:3;--c:#ef4444">
+              <div class="tier-range"><small>At or above</small><b>80%</b></div>
+              <div><h3>Critical</h3><p>Immediate attention. The red LED and continuous buzzer warn everyone nearby, and cooldown-limited alerts go to the dashboard.</p>
+                <div class="chips"><span class="chip-r">🔴 Red LED ON</span><span>📢 Continuous buzzer</span></div></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 7 — FAULT HANDLING, RESILIENCE & VALIDATION ========== -->
+    <!-- <section class="slide" id="s7" data-title="Resilience &amp; Validation" aria-label="Page 7 of 10: Fault handling, resilience and validation findings">
+      <div class="slide-inner">
+        <div class="container">
+          <header class="slide-head">
+            <p class="eyebrow reveal">Page 7 · Resilience</p>
+            <h2 class="reveal">Built to fail safely</h2>
+          </header>
+
+          <div class="grid-2">
+            <article class="card reveal">
+              <h3>↕️ Hysteresis margins</h3>
+              <p>A tier is entered at its threshold but only left after the level falls a margin (2%) below it. That stops flicker when the water hovers on a boundary.</p>
+              <button class="btn ghost sm" type="button" id="hystRun">Simulate noise around 60%</button>
+              <div id="hystOut" class="demo-out" aria-live="polite"><p class="muted">Press the button to compare tier flips with and without hysteresis.</p></div>
+            </article>
+
+            <article class="card reveal">
+              <h3>⏳ Alert cooldown timers</h3>
+              <p>After an alert is sent, further alerts wait for a cooldown (10 s here, longer in a real deployment), so people do not get message spam.</p>
+              <div class="row">
+                <button class="btn ghost sm" type="button" id="cdTrigger">Trigger critical alert</button>
+                <span class="cd-badge" id="cdBadge">Ready</span>
+              </div>
+              <div id="cdOut" class="demo-out"><span>Sent: <b id="cdSent">0</b></span><span>Suppressed: <b id="cdSupp">0</b></span></div>
+            </article>
+
+            <article class="card reveal"><h3>⚠️ Invalid-sensor handling</h3><p>Timeouts, out-of-range values or garbage lines are rejected. The system keeps its last safe state and flags a sensor fault if errors persist, instead of jumping to a wrong tier.</p></article>
+            <article class="card reveal"><h3>📴 Wi-Fi loss</h3><p>LEDs and buzzer are driven by the microcontroller, not by the cloud. If the network drops, local alarms continue and telemetry resumes with retries.</p></article>
+          </div>
+
+          <h3 class="section-title reveal">Bench-scale validation findings</h3>
+          <p class="muted reveal">Expected behaviour is listed for each test. Click the status badge to set Pass or Fail, and type your observed result in the last column (saved in your browser).</p>
+          <div class="table-wrap no-wheel-nav reveal">
+            <table class="compare" id="valTable">
+              <thead><tr><th scope="col">#</th><th scope="col">Test</th><th scope="col">Expected</th><th scope="col">Status</th><th scope="col">Observed (edit)</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><th scope="row">Level at about 25%</th><td>Normal · Green ON · Buzzer OFF</td><td><button type="button" class="status-badge" data-s="0">Pending</button></td><td class="obs" contenteditable="true" data-ph="Add your result"></td></tr>
+                <tr><td>2</td><th scope="row">Level at about 45%</th><td>Caution · Amber ON · Buzzer OFF</td><td><button type="button" class="status-badge" data-s="0">Pending</button></td><td class="obs" contenteditable="true" data-ph="Add your result"></td></tr>
+                <tr><td>3</td><th scope="row">Level at about 70%</th><td>High · Amber ON · Intermittent buzzer</td><td><button type="button" class="status-badge" data-s="0">Pending</button></td><td class="obs" contenteditable="true" data-ph="Add your result"></td></tr>
+                <tr><td>4</td><th scope="row">Level at about 90%</th><td>Critical · Red ON · Continuous buzzer</td><td><button type="button" class="status-badge" data-s="0">Pending</button></td><td class="obs" contenteditable="true" data-ph="Add your result"></td></tr>
+                <tr><td>5</td><th scope="row">Ripples / splashing</th><td>No false tier jump (median + outlier rejection)</td><td><button type="button" class="status-badge" data-s="0">Pending</button></td><td class="obs" contenteditable="true" data-ph="Add your result"></td></tr>
+                <tr><td>6</td><th scope="row">Level hovering at a boundary</th><td>No flicker (hysteresis)</td><td><button type="button" class="status-badge" data-s="0">Pending</button></td><td class="obs" contenteditable="true" data-ph="Add your result"></td></tr>
+                <tr><td>7</td><th scope="row">Wi-Fi disconnected</th><td>Local LEDs and buzzer unaffected</td><td><button type="button" class="status-badge" data-s="0">Pending</button></td><td class="obs" contenteditable="true" data-ph="Add your result"></td></tr>
+                <tr><td>8</td><th scope="row">Sensor unplugged / out of range</th><td>Last safe state held, fault flagged</td><td><button type="button" class="status-badge" data-s="0">Pending</button></td><td class="obs" contenteditable="true" data-ph="Add your result"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- ========== PAGE 8 — LIVE HARDWARE & USB SERIAL DEMO ========== -->
+    <section class="slide" id="s8" data-title="Live Hardware Demo" aria-label="Page 8 of 10: Live hardware and USB serial demo">
+      <div class="slide-inner">
+        <div class="container">
+          <header class="slide-head">
+            <p class="eyebrow reveal">Page 8 · Live Demo</p>
+            <h2 class="reveal">Live hardware &amp; USB serial processing</h2>
+            <p class="lead reveal">Plug in the Arduino and watch real readings drive the tank, LEDs and chart, or switch to manual simulation at any time.</p>
+          </header>
+
+          <div class="demo" id="demo" data-tier="0" data-source="manual">
+            <div class="demo-grid">
+
+              <!-- LEFT COLUMN -->
+              <div class="demo-col">
+                <section class="panel reveal" aria-label="USB connection">
+                  <h3>🔌 USB connection (Web Serial)</h3>
+                  <div class="row">
+                    <button class="btn primary" type="button" id="connectBtn">🔌 Connect Arduino (USB)</button>
+                    <button class="btn ghost" type="button" id="disconnectBtn" disabled>Disconnect</button>
+                  </div>
+                  <div class="form-row">
+                    <label>Baud rate
+                      <select id="baudSel"><option value="9600" selected>9600</option><option value="115200">115200</option></select></label>
+                    <label>Plain number means
+                      <select id="plainMode"><option value="level" selected>Level %</option><option value="dist">Distance (cm)</option></select></label>
+                    <label>Reference distance (cm)
+                      <input type="number" id="refDist" min="5" max="400" step="0.5" value="30"></label>
+                    <label>Level angle (°) <small>servo sketches</small>
+                      <input type="number" id="lvlAngle" min="0" max="180" step="1" value="90"></label>
+                    <label>± tolerance (°)
+                      <input type="number" id="lvlTol" min="0" max="180" step="1" value="15"></label>
+                  </div>
+                  <div class="status-line"><span class="dot" id="linkDot"></span><span id="linkText">Not connected · simulation mode</span></div>
+                  <p class="warn" id="serialSupport" hidden>⚠️ Web Serial is not available in this browser. Use Chrome or Edge on desktop and open the page from <code>http://localhost</code>. Simulation still works.</p>
+                  <ol class="tips">
+                    <li><b>Close the Arduino IDE Serial Monitor / Plotter first</b>. Only one program can open the USB port.</li>
+                    <li>Run this page from <b>localhost</b> (Live Server, or <code>python -m http.server</code>), not by double-clicking the file.</li>
+                    <li>Use Chrome or Edge, click <b>Connect</b> and choose the Arduino port.</li>
+                    <li>Match the baud rate to <code>Serial.begin()</code> in your sketch.</li>
+                    <li>Accepted lines: <code>LEVEL:65</code>, <code>WATER:65.5</code>, <code>DIST:12.4</code>, a plain number, or the radar format <code>90,23.</code> (angle,distance). With a sweeping servo, only readings inside the level window (angle ± tolerance) move the tank.</li>
+                  </ol>
+                </section>
+
+                <section class="panel reveal" aria-label="Water tank and indicators">
+                  <h3>🌊 Tank meter &amp; indicators</h3>
+                  <div class="tank-row">
+                    <div class="tank" role="img" aria-label="Water level tank">
+                      <div class="water" id="tankWater"></div>
+                      <div class="tick" style="bottom:80%"><span>80%</span></div>
+                      <div class="tick" style="bottom:60%"><span>60%</span></div>
+                      <div class="tick" style="bottom:30%"><span>30%</span></div>
+                      <div class="tank-pct" id="tankPct">20%</div>
+                    </div>
+                    <div class="indicators">
+                      <div class="ind"><span class="led g on" id="ledG"></span><span>Green LED</span></div>
+                      <div class="ind"><span class="led a" id="ledA"></span><span>Amber LED</span></div>
+                      <div class="ind"><span class="led r" id="ledR"></span><span>Red LED</span></div>
+                      <div class="ind"><span class="buzzer-ico" aria-hidden="true">🔔</span><span>Buzzer: <b id="buzzerState">OFF</b></span></div>
+                    </div>
+                    <dl class="readouts">
+                      <div><dt>Source</dt><dd id="roSrc" class="src">SIMULATION</dd></div>
+                      <div><dt>Level</dt><dd id="roLevel">20.0 %</dd></div>
+                      <div><dt>Distance</dt><dd id="roDist">24.0 cm</dd></div>
+                      <div><dt>State</dt><dd id="roState">Normal</dd></div>
+                      <div><dt>Invalid lines</dt><dd id="roInvalid">0</dd></div>
+                      <div><dt>Bytes RX</dt><dd id="roBytes">0</dd></div>
+                      <div><dt>Servo angle</dt><dd id="roAngle">—</dd></div>
+                      <div><dt>Updated</dt><dd id="roUpdated">—</dd></div>
+                    </dl>
+                  </div>
+                </section>
+
+                <section class="panel reveal" aria-label="Manual controls">
+                  <h3>🎛️ Data source &amp; manual override</h3>
+                  <div class="seg" role="group" aria-label="Data source">
+                    <button type="button" id="modeManual" class="active" aria-pressed="true">Manual / Preset</button>
+                    <button type="button" id="modeLive" aria-pressed="false" disabled title="Connect an Arduino to enable">Live USB</button>
+                  </div>
+                  <label class="slider-label">Water level <output id="levelOut">20%</output>
+                    <input type="range" id="levelSlider" min="0" max="100" step="1" value="20"></label>
+                  <div class="row presets">
+                    <button type="button" class="btn ghost sm" data-level="15">Normal 15%</button>
+                    <button type="button" class="btn ghost sm" data-level="45">Caution 45%</button>
+                    <button type="button" class="btn ghost sm" data-level="70">High 70%</button>
+                    <button type="button" class="btn ghost sm" data-level="90">Critical 90%</button>
+                  </div>
+                  <div class="row">
+                    <button type="button" class="btn ghost sm" id="sweepBtn">▶ Auto-sweep</button>
+                    <button type="button" class="btn ghost sm" id="soundBtn" aria-pressed="false">🔇 Sound off</button>
+                  </div>
+                </section>
+              </div>
+
+              <!-- RIGHT COLUMN -->
+              <div class="demo-col">
+                <section class="panel reveal" aria-label="Real-time trend chart">
+                  <div class="panel-head"><h3>📈 Real-time trend</h3><button type="button" class="btn ghost sm" id="clearChartBtn">Reset chart</button></div>
+                  <div class="chart-wrap no-wheel-nav"><canvas id="trendChart" aria-label="Water level trend chart" role="img"></canvas></div>
+                  <p class="muted tiny" id="chartNote" hidden>Chart.js could not be loaded (offline?). A built-in fallback chart is shown. For offline demos, download <code>chart.umd.min.js</code> next to this page and change the script tag.</p>
+                </section>
+
+                <section class="panel reveal" aria-label="Serial monitor">
+                  <div class="panel-head">
+                    <h3>🖥️ Serial monitor</h3>
+                    <div class="row tight">
+                      <label class="check"><input type="checkbox" id="autoscroll" checked> Auto-scroll</label>
+                      <button type="button" class="btn ghost sm" id="clearLogBtn">Clear</button>
+                    </div>
+                  </div>
+                  <div class="console no-wheel-nav" id="serialLog" role="log" aria-live="off" tabindex="0"></div>
+                </section>
+
+                <section class="panel reveal" aria-label="Sample Arduino sketch">
+                  <details>
+                    <summary>📄 Sample Arduino sketch for this dashboard</summary>
+                    <div class="row"><button type="button" class="btn ghost sm" id="copySketchBtn">Copy sketch</button></div>
+<pre class="code no-wheel-nav"><code id="sketchCode">// FloodGuard bench sketch: prints LEVEL:&lt;percent&gt; and DIST:&lt;cm&gt; over USB serial
+const uint8_t TRIG = 9, ECHO = 10;
+const uint8_t LED_G = 4, LED_A = 5, LED_R = 6, BUZZER = 7;
+const float REF_CM = 30.0;          // sensor to empty-tank-bottom distance
+const uint8_t N = 7;                // pings per burst
+const float TH[3] = {30, 60, 80};   // tier thresholds (%)
+const float HYST = 2.0;             // hysteresis margin (%)
+uint8_t tier = 0;                   // 0 normal, 1 caution, 2 high, 3 critical
+
+float readDistanceCm() {
+  digitalWrite(TRIG, LOW);  delayMicroseconds(3);
+  digitalWrite(TRIG, HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  unsigned long us = pulseIn(ECHO, HIGH, 30000UL);
+  if (us == 0) return -1;
+  return us * 0.0343f / 2.0f;
+}
+
+float medianDistance() {
+  float s[N]; uint8_t n = 0;
+  for (uint8_t i = 0; i &lt; N; i++) {
+    float d = readDistanceCm();
+    if (d &gt; 2 &amp;&amp; d &lt; 400) s[n++] = d;
+    delay(30);
+  }
+  if (n &lt; 3) return -1;           // not enough valid pings
+  for (uint8_t i = 1; i &lt; n; i++) { // insertion sort
+    float k = s[i]; int j = i - 1;
+    while (j &gt;= 0 &amp;&amp; s[j] &gt; k) { s[j + 1] = s[j]; j--; }
+    s[j + 1] = k;
+  }
+  return s[n / 2];
+}
+
+void setup() {
+  Serial.begin(9600);               // match the baud rate in the dashboard
+  pinMode(TRIG, OUTPUT); pinMode(ECHO, INPUT);
+  pinMode(LED_G, OUTPUT); pinMode(LED_A, OUTPUT);
+  pinMode(LED_R, OUTPUT); pinMode(BUZZER, OUTPUT);
+}
+
+void loop() {
+  float d = medianDistance();
+  if (d &lt; 0) {                      // invalid: keep last safe state
+    Serial.println("ERR:SENSOR");
+    delay(500);
+    return;
+  }
+  float level = constrain((REF_CM - d) / REF_CM * 100.0f, 0, 100);
+
+  while (tier &lt; 3 &amp;&amp; level &gt;= TH[tier]) tier++;                 // rise
+  while (tier &gt; 0 &amp;&amp; level &lt; TH[tier - 1] - HYST) tier--;      // fall with margin
+
+  digitalWrite(LED_G, tier == 0);
+  digitalWrite(LED_A, tier == 1 || tier == 2);
+  digitalWrite(LED_R, tier == 3);
+  if (tier == 3)      digitalWrite(BUZZER, HIGH);
+  else if (tier == 2) digitalWrite(BUZZER, (millis() / 500) % 2);
+  else                digitalWrite(BUZZER, LOW);
+
+  Serial.print("LEVEL:"); Serial.print(level, 1);
+  Serial.print(" DIST:"); Serial.println(d, 1);
+  delay(300);
+}</code></pre>
+                  </details>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 9 — LIMITATIONS, FUTURE SCOPE & CONCLUSION ========== -->
+    <section class="slide" id="s9" data-title="Limitations &amp; Future Scope" aria-label="Page 9 of 10: Limitations, future scope and conclusion">
+      <div class="slide-inner">
+        <div class="container">
+          <header class="slide-head">
+            <p class="eyebrow reveal">Page 9 · Looking Ahead</p>
+            <h2 class="reveal">Honest limits, clear next steps</h2>
+          </header>
+
+          <div class="grid-2 cols-split">
+            <div>
+              <h3 class="section-title reveal">Limitations</h3>
+              <div class="stack-plain">
+                <article class="card lim reveal"><h3>📍 Single-point coverage</h3><p>One sensor describes one spot: a drain, tank or underpass, not a whole area.</p></article>
+                <article class="card lim reveal"><h3>💦 Splashing &amp; condensation</h3><p>Turbulence and droplets disturb ultrasonic echoes. Filtering helps but does not remove the issue.</p></article>
+                <article class="card lim reveal"><h3>🔌 Wi-Fi &amp; power outages</h3><p>Local alarms survive a network loss, but a power cut stops everything without backup.</p></article>
+                <article class="card lim reveal"><h3>📐 Site-specific calibration</h3><p>Thresholds need hydrological calibration for each site. It is not designed for open-river deployment.</p></article>
+              </div>
+            </div>
+            <div>
+              <h3 class="section-title reveal">Future scope</h3>
+              <div class="grid-2 tight">
+                <article class="card fut reveal"><h3>☀️ Solar power</h3><p>Solar panel and battery for off-grid operation.</p></article>
+                <article class="card fut reveal"><h3>🌧️ Rain sensor</h3><p>Early context for incoming flow.</p></article>
+                <article class="card fut reveal"><h3>📈 Rate-of-rise alerts</h3><p>Predictive warnings from how fast the level climbs.</p></article>
+                <article class="card fut reveal"><h3>💾 Offline buffering</h3><p>Store readings in flash and upload when the network returns.</p></article>
+                <article class="card fut reveal"><h3>📻 LoRa telemetry</h3><p>Long-range, low-power links where Wi-Fi is weak.</p></article>
+                <article class="card fut reveal"><h3>🗺️ Multi-station maps</h3><p>Many nodes on one map for area-wide awareness.</p></article>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card conclusion reveal">
+            <h3>Conclusion</h3>
+            <p>FloodGuard shows that a few low-cost parts can combine measurement, filtering, tiered local warning and remote monitoring into one understandable system. It is a solid base for a more resilient early-warning node.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 10 — TEAM, CREDITS & DISCLAIMER ========== -->
+    <section class="slide" id="s10" data-title="Team &amp; Credits" aria-label="Page 10 of 10: Team, credits and disclaimer">
+      <div class="slide-inner">
+        <div class="container">
+          <header class="slide-head">
+            <p class="eyebrow reveal">Page 10 · The Team</p>
+            <h2 class="reveal">Made by seven first-years, guided by one great mentor</h2>
+          </header>
+
+          <figure class="photo team-photo reveal">
+            <img src="images/team-photo.jpg" alt="FloodGuard project team" loading="lazy" onerror="this.parentElement.classList.add('missing')">
+            <div class="ph"><span class="ph-ico">📸</span><strong>Team photo placeholder</strong><code>images/team-photo.jpg</code></div>
+            <figcaption>Team FloodGuard · B.Tech CSE, 1st Year · GLA University, Mathura</figcaption>
+          </figure>
+
+          <!-- Roles below are suggestions: edit them to match your team. -->
+          <div class="team-grid">
+            <article class="card member reveal" style="--h:190"><span class="avatar" aria-hidden="true">NS</span><h3>Nyasa Singh</h3><code>12615001052</code><span class="role">Project Lead &amp; Documentation</span></article>
+            <article class="card member reveal" style="--h:215"><span class="avatar" aria-hidden="true">KB</span><h3>Kanhaiya Kumar Bhardwaj</h3><code>12615000717</code><span class="role">Firmware (C/C++)</span></article>
+            <article class="card member reveal" style="--h:260"><span class="avatar" aria-hidden="true">DT</span><h3>Dev Tiwari</h3><code>12615000488</code><span class="role">Hardware &amp; Wiring</span></article>
+            <article class="card member reveal" style="--h:300"><span class="avatar" aria-hidden="true">CS</span><h3>Chitrarth Sharma</h3><code>12615000452</code><span class="role">Sensor Calibration &amp; Testing</span></article>
+            <article class="card member reveal" style="--h:150"><span class="avatar" aria-hidden="true">NK</span><h3>Nikhil Kumar</h3><code>12615001013</code><span class="role">Backend &amp; Telemetry</span></article>
+            <article class="card member reveal" style="--h:330"><span class="avatar" aria-hidden="true">NK</span><h3>Nirbhay Kushwaha</h3><code>12615001028</code><span class="role">Web Dashboard (Frontend)</span></article>
+            <article class="card member reveal" style="--h:20"><span class="avatar" aria-hidden="true">VG</span><h3>Vedant Goyal</h3><code>12615001709</code><span class="role">Presentation &amp; Validation</span></article>
+          </div>
+
+          <div class="grid-2">
+            <aside class="card credits reveal">
+              <h3>Credits</h3>
+              <p><b>Supervisor:</b> Mr. Pawan Kumar Sharma, Senior Trainer</p>
+              <p><b>Institution:</b> GLA University, Mathura, U.P.</p>
+              <p><b>Department:</b> Computer Engg. &amp; Application (CSED)</p>
+              <p class="muted">December 2026</p>
+            </aside>
+            <aside class="card disclaimer reveal" role="note">
+              <h3>⚠️ Disclaimer</h3>
+              <p>FloodGuard is an <b>educational, bench-scale prototype</b>. It is <b>not a certified life-safety system</b> and must not be relied on for real flood warnings or emergency decisions. Always follow official alerts and authorities.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ BOTTOM NAV ============ -->
+  <nav class="deck-nav" aria-label="Slide navigation">
+    <button id="prevBtn" class="nav-btn" type="button" aria-label="Previous page">←</button>
+    <ol class="dots" id="dots"></ol>
+    <button id="nextBtn" class="nav-btn" type="button" aria-label="Next page">→</button>
+  </nav>
+
+  <noscript><p style="position:fixed;inset:80px 20px auto;background:#7f1d1d;color:#fff;padding:12px;border-radius:8px">This presentation needs JavaScript enabled.</p></noscript>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
