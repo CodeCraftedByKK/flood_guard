@@ -165,6 +165,17 @@ Solar power · Rain sensor · Rate-of-rise predictive alerts · Offline flash bu
 ---
 
 
+<img width="551" height="405" alt="image" src="https://github.com/user-attachments/assets/ec8fa7d4-1b1f-4375-a2ca-9da2daf76f1c" />
+
+
+<img width="1280" height="960" alt="image" src="https://github.com/user-attachments/assets/50831224-b809-4cb3-8c00-db54f7f2add6" />
+<img width="725" height="556" alt="image" src="https://github.com/user-attachments/assets/c3023632-ba2c-486b-936c-a329eb2ad25e" />
+
+<img width="897" height="1599" alt="image" src="https://github.com/user-attachments/assets/1a0e9439-b0a1-4156-940f-5d3d3453e749" />
+
+
+
+
 
 ---
 
