@@ -150,14 +150,6 @@ Keep the electronics above and away from the water.
 
 ---
 
-## ☁️ Deploy (Render Static Site)
-
-1. Push this repository to GitHub.
-2. On [Render](https://render.com), choose **New → Static Site** and select the repo.
-3. Leave **Build Command** empty and set **Publish Directory** to `.`
-4. Deploy. Web Serial works on the HTTPS link, but the Arduino must be plugged into the computer running the browser.
-
----
 
 ## ⚠️ Limitations
 
@@ -172,21 +164,7 @@ Solar power · Rain sensor · Rate-of-rise predictive alerts · Offline flash bu
 
 ---
 
-## 👥 Team
 
-**B.Tech CSE, 1st Year, GLA University, Mathura**
-
-| # | Name | Roll No. |
-|---|---|---|
-| 1 | Nyasa Singh | 12615001052 |
-| 2 | Kanhaiya Kumar Bhardwaj | 12615000717 |
-| 3 | Dev Tiwari | 12615000488 |
-| 4 | Chitrarth Sharma | 12615000452 |
-| 5 | Nikhil Kumar | 12615001013 |
-| 6 | Nirbhay Kushwaha | 12615001028 |
-| 7 | Vedant Goyal | 12615001709 |
-
-**Supervisor:** Mr. Pawan Kumar Sharma, Senior Trainer
 
 ---
 
